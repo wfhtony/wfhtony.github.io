@@ -178,10 +178,11 @@
 
   /* ------------------------------------------------------------ 資料載入 */
 
+  // 同源 JSON 請求沿用頁面通過 Cloudflare 挑戰後取得的 clearance Cookie。
   var dataPromise = null;
   function loadData() {
     if (dataPromise) return dataPromise;
-    dataPromise = fetch(DATA_URL, { credentials: 'omit' })
+    dataPromise = fetch(DATA_URL, { credentials: 'same-origin' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) { return (j && j.entries) || {}; })
       .catch(function () { return {}; });
@@ -191,7 +192,7 @@
   var tracksPromise = null;
   function loadTracks() {
     if (tracksPromise) return tracksPromise;
-    tracksPromise = fetch(TRACKS_URL, { credentials: 'omit' })
+    tracksPromise = fetch(TRACKS_URL, { credentials: 'same-origin' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) { return (j && j.tracks) || {}; })
       .catch(function () { return {}; });
@@ -202,7 +203,7 @@
   function loadEncyclopedia() {
     if (!ENC_ENABLE) return Promise.resolve({});
     if (encPromise) return encPromise;
-    encPromise = fetch(ENC_URL, { credentials: 'omit' })
+    encPromise = fetch(ENC_URL, { credentials: 'same-origin' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) { return (j && j.entries) || {}; })
       .catch(function () { return {}; });
