@@ -112,6 +112,14 @@ button::-moz-focus-inner {
   padding: 0;
 }
 @font-face {
+  font-family: "Noto Sans Symbols 2 Stars";
+  font-style: normal;
+  font-weight: normal;
+  font-display: swap;
+  src: url("fonts/noto-sans-symbols-2-stars.woff2") format("woff2");
+  unicode-range: U+2605-2606, U+2BEA;
+}
+@font-face {
   font-family: "Font Awesome 6 Free";
   font-style: normal;
   font-weight: normal;
@@ -130,7 +138,7 @@ body,
 }
 body {
   background: #282828;
-  font: 14px/1.6em Inconsolata, Helvetica Neue, Helvetica, Arial, "Hiragino Sans GB", "微软雅黑", "Microsoft Yahei", "WenQuanYi Micro Hei", "Droid Sans", sans-serif;
+  font: 14px/1.6em "Noto Sans Symbols 2 Stars", Inconsolata, Helvetica Neue, Helvetica, Arial, "Hiragino Sans GB", "微软雅黑", "Microsoft Yahei", "WenQuanYi Micro Hei", "Droid Sans", sans-serif;
   -webkit-text-size-adjust: 100%;
 }
 .outer {
@@ -231,7 +239,7 @@ body {
 .widget h6 {
   font-weight: bold;
   color: #555;
-  font-family: "Droid Serif", Georgia, Serif;
+  font-family: "Noto Sans Symbols 2 Stars", "Droid Serif", Georgia, Serif;
 }
 .article-entry h1 a,
 .widget h1 a,
@@ -619,7 +627,7 @@ body {
   background: none;
   color: #555;
   width: 100%;
-  font: 13px Inconsolata, Helvetica Neue, Helvetica, Arial, "Hiragino Sans GB", "微软雅黑", "Microsoft Yahei", "WenQuanYi Micro Hei", "Droid Sans", sans-serif;
+  font: 13px "Noto Sans Symbols 2 Stars", Inconsolata, Helvetica Neue, Helvetica, Arial, "Hiragino Sans GB", "微软雅黑", "Microsoft Yahei", "WenQuanYi Micro Hei", "Droid Sans", sans-serif;
   outline: none;
 }
 .search-form-input::-webkit-search-results-decoration,
@@ -808,7 +816,7 @@ a.article-title:hover {
   width: 32%;
 }
 .article-entry blockquote {
-  font-family: "Droid Serif", Georgia, Serif;
+  font-family: "Noto Sans Symbols 2 Stars", "Droid Serif", Georgia, Serif;
   margin: 1.6em 0;
   padding: 0 0.8em;
   border-left: 4px solid #5d5d5d;
@@ -825,7 +833,7 @@ a.article-title:hover {
 .article-entry blockquote footer {
   font-size: 14px;
   margin: 1.6em 0;
-  font-family: Inconsolata, Helvetica Neue, Helvetica, Arial, "Hiragino Sans GB", "微软雅黑", "Microsoft Yahei", "WenQuanYi Micro Hei", "Droid Sans", sans-serif;
+  font-family: "Noto Sans Symbols 2 Stars", Inconsolata, Helvetica Neue, Helvetica, Arial, "Hiragino Sans GB", "微软雅黑", "Microsoft Yahei", "WenQuanYi Micro Hei", "Droid Sans", sans-serif;
 }
 .article-entry blockquote footer cite:before {
   content: "—";
@@ -1032,7 +1040,7 @@ a.article-title:hover {
   -webkit-box-sizing: border-box;
   -moz-box-sizing: border-box;
   box-sizing: border-box;
-  font: 14px Inconsolata, Helvetica Neue, Helvetica, Arial, "Hiragino Sans GB", "微软雅黑", "Microsoft Yahei", "WenQuanYi Micro Hei", "Droid Sans", sans-serif;
+  font: 14px "Noto Sans Symbols 2 Stars", Inconsolata, Helvetica Neue, Helvetica, Arial, "Hiragino Sans GB", "微软雅黑", "Microsoft Yahei", "WenQuanYi Micro Hei", "Droid Sans", sans-serif;
   padding: 0 15px;
   color: #555;
   outline: none;
@@ -3900,7 +3908,7 @@ html.link-preview-ready .article-entry a[href*="dic.nicovideo.jp/id/"] {
 }
 .article-entry pre,
 .article-entry code {
-  font-family: Inconsolata, "Source Code Pro", Consolas, Monaco, Menlo, Consolas, monospace;
+  font-family: "Noto Sans Symbols 2 Stars", Inconsolata, "Source Code Pro", Consolas, Monaco, Menlo, Consolas, monospace;
 }
 .article-entry code {
   background: #474747;
@@ -3966,7 +3974,7 @@ html.link-preview-ready .article-entry a[href*="dic.nicovideo.jp/id/"] {
 }
 .article-entry .gist .gist-file {
   border: none;
-  font-family: Inconsolata, "Source Code Pro", Consolas, Monaco, Menlo, Consolas, monospace;
+  font-family: "Noto Sans Symbols 2 Stars", Inconsolata, "Source Code Pro", Consolas, Monaco, Menlo, Consolas, monospace;
   margin: 0;
 }
 .article-entry .gist .gist-file .gist-data {
@@ -3989,7 +3997,7 @@ html.link-preview-ready .article-entry a[href*="dic.nicovideo.jp/id/"] {
 .article-entry .gist .gist-file .gist-meta {
   background: #272822;
   color: #75715e;
-  font: 0.85em Inconsolata, Helvetica Neue, Helvetica, Arial, "Hiragino Sans GB", "微软雅黑", "Microsoft Yahei", "WenQuanYi Micro Hei", "Droid Sans", sans-serif;
+  font: 0.85em "Noto Sans Symbols 2 Stars", Inconsolata, Helvetica Neue, Helvetica, Arial, "Hiragino Sans GB", "微软雅黑", "Microsoft Yahei", "WenQuanYi Micro Hei", "Droid Sans", sans-serif;
   text-shadow: 0 0;
   padding: 0;
   margin-top: 1em;

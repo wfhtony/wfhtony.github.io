@@ -25,7 +25,7 @@
   var MIN_ZOOM = num(cfg.min_zoom, 0.5);
   var MAX_ZOOM = num(cfg.max_zoom, 8);
   var STEP = 0.25;      // 工具列 / 鍵盤縮放級距
-  var DBL_ZOOM = 2;     // 雙擊放大倍率
+  var DBL_ZOOM = 2;     // 原圖已能完整顯示時的雙擊倍率
   var EDGE = 48;        // 拖拽時至少留在視窗內的像素
   var GALLERY = cfg.gallery !== false;
   var DRAGGABLE = cfg.draggable !== false;
@@ -56,6 +56,7 @@
   var items = [];
   var index = 0;
   var scale = 1;
+  var fitScale = 0;
   var tx = 0;
   var ty = 0;
   var isOpen = false;
@@ -74,12 +75,42 @@
   function vh() { return window.innerHeight; }
 
   function clampScale(s) {
-    return Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, s));
+    // 讓適窗倍率始終可達，即使長圖需要縮到設定的下限以下。
+    var min = Math.min(MIN_ZOOM, fitScale);
+    var max = Math.max(MAX_ZOOM, fitScale);
+    return Math.min(max, Math.max(min, s));
+  }
+
+  function measureFitScale() {
+    if (!imgEl.naturalWidth || !imgEl.naturalHeight) return 0;
+    return Math.min(1, vw() * 0.92 / imgEl.naturalWidth, vh() * 0.88 / imgEl.naturalHeight);
   }
 
   function setTransform() {
     if (!imgEl) return;
-    imgEl.style.transform = 'translate3d(' + tx + 'px,' + ty + 'px,0) scale(' + scale + ')';
+    if (!fitScale) {
+      imgEl.style.width = '';
+      imgEl.style.height = '';
+      imgEl.style.transform = '';
+      return;
+    }
+    // 直接以目標寬高繪製，避免放大適窗時已縮小的圖層。
+    var width = imgEl.naturalWidth * scale;
+    var height = imgEl.naturalHeight * scale;
+    imgEl.style.width = width + 'px';
+    imgEl.style.height = height + 'px';
+
+    var x = tx;
+    var y = ty;
+    if (scale === 1) {
+      // 原尺寸時將左上角對齊裝置像素，避免半像素位置造成插值。
+      var dpr = window.devicePixelRatio || 1;
+      var left = (vw() - width) / 2 + tx;
+      var top = (vh() - height) / 2 + ty;
+      x += Math.round(left * dpr) / dpr - left;
+      y += Math.round(top * dpr) / dpr - top;
+    }
+    imgEl.style.transform = x || y ? 'translate(' + x + 'px,' + y + 'px)' : '';
   }
 
   function scheduleTransform() {
@@ -93,8 +124,8 @@
   // 拖拽時至少保留 EDGE 像素在視窗內，避免圖片被拖到完全看不見
   function clampPan() {
     if (!imgEl) return;
-    var w = imgEl.offsetWidth * scale;
-    var h = imgEl.offsetHeight * scale;
+    var w = imgEl.naturalWidth * scale;
+    var h = imgEl.naturalHeight * scale;
     var maxX = Math.max(0, (vw() + w) / 2 - EDGE);
     var maxY = Math.max(0, (vh() + h) / 2 - EDGE);
     tx = Math.min(maxX, Math.max(-maxX, tx));
@@ -102,7 +133,7 @@
   }
 
   function resetView() {
-    scale = 1;
+    scale = fitScale || 1;
     tx = 0;
     ty = 0;
     setTransform();
@@ -111,6 +142,7 @@
 
   // 以 (cx, cy) 為錨點縮放：游標底下的那一點保持不動
   function zoomAt(cx, cy, next) {
+    if (!fitScale) return;
     next = clampScale(next);
     if (Math.abs(next - scale) < 0.0001) return;
     var k = next / scale;
@@ -124,7 +156,7 @@
 
   function updateToolbar() {
     if (!overlay) return;
-    zoomLabel.textContent = Math.round(scale * 100) + '%';
+    zoomLabel.textContent = fitScale ? (scale < 0.01 ? '<1%' : Math.round(scale * 100) + '%') : '—';
     var multi = items.length > 1;
     prevBtn.hidden = !multi;
     nextBtn.hidden = !multi;
@@ -179,6 +211,7 @@
     imgEl.draggable = false;
     imgEl.addEventListener('load', function () {
       imgEl.classList.remove('loading');
+      fitScale = measureFitScale();
       resetView();
     });
     imgEl.addEventListener('error', function () {
@@ -198,7 +231,7 @@
     var zoomOut = mkButton('zoom-out', ICON.minus, '縮小（-）', function () {
       zoomAt(vw() / 2, vh() / 2, scale * (1 - STEP));
     });
-    zoomLabel = mkButton('zoom-value', '100%', '重設縮放（0）', resetView);
+    zoomLabel = mkButton('zoom-value', '—', '縮放至適合視窗（0）', resetView);
     var zoomIn = mkButton('zoom-in', ICON.plus, '放大（+）', function () {
       zoomAt(vw() / 2, vh() / 2, scale * (1 + STEP));
     });
@@ -280,10 +313,8 @@
     window.setTimeout(function () {
       if (!isOpen && imgEl) {
         imgEl.removeAttribute('src');
-        imgEl.style.transform = '';
-        scale = 1;
-        tx = 0;
-        ty = 0;
+        fitScale = 0;
+        resetView();
       }
     }, 260);
   }
@@ -314,6 +345,7 @@
     var it = items[i];
     if (!it) return;
     index = i;
+    fitScale = 0;
     imgEl.classList.add('loading');
     applyPolicy(imgEl, it.policy);
     imgEl.src = it.src;
@@ -326,7 +358,6 @@
       captionEl.hidden = true;
     }
     resetView();
-    updateToolbar();
     preload(i + 1);
     preload(i - 1);
   }
@@ -357,6 +388,7 @@
   }
 
   function onPointerDown(e) {
+    if (!fitScale) return;
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     if (stage.setPointerCapture) {
       try { stage.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
@@ -441,11 +473,21 @@
 
   function onDblClick(e) {
     e.preventDefault();
-    zoomAt(e.clientX, e.clientY, scale > 1.01 ? 1 : DBL_ZOOM);
+    if (scale > fitScale + 0.0001) {
+      resetView();
+    } else {
+      zoomAt(e.clientX, e.clientY, fitScale < 0.9999 ? 1 : DBL_ZOOM);
+    }
   }
 
   function onResize() {
-    if (!isOpen) return;
+    if (!isOpen || !fitScale) return;
+    var wasFitted = scale === fitScale && tx === 0 && ty === 0;
+    fitScale = measureFitScale();
+    if (wasFitted) {
+      resetView();
+      return;
+    }
     clampPan();
     setTransform();
   }
