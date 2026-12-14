@@ -1356,17 +1356,15 @@ html.img-viewer-open {
 }
 .img-viewer-img {
   display: block;
+  -webkit-box-flex: 0;
+  -moz-box-flex: 0;
+  -o-box-flex: 0;
+  box-flex: 0;
+  -webkit-flex: none;
+  -ms-flex: none;
+  flex: none;
   width: auto;
   height: auto;
-  max-width: 92vw;
-  max-height: 88vh;
-  pointer-events: none;
-  -webkit-transform-origin: center center;
-  -moz-transform-origin: center center;
-  -o-transform-origin: center center;
-  -ms-transform-origin: center center;
-  transform-origin: center center;
-  will-change: transform;
   -webkit-box-shadow: 0 14px 44px rgba(0,0,0,0.6);
   box-shadow: 0 14px 44px rgba(0,0,0,0.6);
   -webkit-transition: opacity 0.15s ease;
@@ -1376,6 +1374,8 @@ html.img-viewer-open {
   transition: opacity 0.15s ease;
 }
 .img-viewer-img.loading {
+  max-width: 92vw;
+  max-height: 88vh;
   opacity: 0.25;
   -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=25)";
   filter: alpha(opacity=25);

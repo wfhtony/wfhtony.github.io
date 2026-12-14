@@ -130,7 +130,7 @@ body,
 }
 body {
   background: #282828;
-  font: 14px/1.6em Inconsolata, Helvetica Neue, Helvetica, Arial, "Hiragino Sans GB", "微软雅黑", "Microsoft Yahei", "WenQuanYi Micro Hei", "Droid Sans", sans-serif;
+  font: 14px/1.6em "Noto Sans Symbols 2 Stars", Inconsolata, Helvetica Neue, Helvetica, Arial, "Hiragino Sans GB", "微软雅黑", "Microsoft Yahei", "WenQuanYi Micro Hei", "Droid Sans", sans-serif;
   -webkit-text-size-adjust: 100%;
 }
 .outer {
@@ -231,7 +231,7 @@ body {
 .widget h6 {
   font-weight: bold;
   color: #555;
-  font-family: "Droid Serif", Georgia, Serif;
+  font-family: "Noto Sans Symbols 2 Stars", "Droid Serif", Georgia, Serif;
 }
 .article-entry h1 a,
 .widget h1 a,
@@ -619,7 +619,7 @@ body {
   background: none;
   color: #555;
   width: 100%;
-  font: 13px Inconsolata, Helvetica Neue, Helvetica, Arial, "Hiragino Sans GB", "微软雅黑", "Microsoft Yahei", "WenQuanYi Micro Hei", "Droid Sans", sans-serif;
+  font: 13px "Noto Sans Symbols 2 Stars", Inconsolata, Helvetica Neue, Helvetica, Arial, "Hiragino Sans GB", "微软雅黑", "Microsoft Yahei", "WenQuanYi Micro Hei", "Droid Sans", sans-serif;
   outline: none;
 }
 .search-form-input::-webkit-search-results-decoration,
@@ -808,7 +808,7 @@ a.article-title:hover {
   width: 32%;
 }
 .article-entry blockquote {
-  font-family: "Droid Serif", Georgia, Serif;
+  font-family: "Noto Sans Symbols 2 Stars", "Droid Serif", Georgia, Serif;
   margin: 1.6em 0;
   padding: 0 0.8em;
   border-left: 4px solid #5d5d5d;
@@ -825,7 +825,7 @@ a.article-title:hover {
 .article-entry blockquote footer {
   font-size: 14px;
   margin: 1.6em 0;
-  font-family: Inconsolata, Helvetica Neue, Helvetica, Arial, "Hiragino Sans GB", "微软雅黑", "Microsoft Yahei", "WenQuanYi Micro Hei", "Droid Sans", sans-serif;
+  font-family: "Noto Sans Symbols 2 Stars", Inconsolata, Helvetica Neue, Helvetica, Arial, "Hiragino Sans GB", "微软雅黑", "Microsoft Yahei", "WenQuanYi Micro Hei", "Droid Sans", sans-serif;
 }
 .article-entry blockquote footer cite:before {
   content: "—";
@@ -1032,7 +1032,7 @@ a.article-title:hover {
   -webkit-box-sizing: border-box;
   -moz-box-sizing: border-box;
   box-sizing: border-box;
-  font: 14px Inconsolata, Helvetica Neue, Helvetica, Arial, "Hiragino Sans GB", "微软雅黑", "Microsoft Yahei", "WenQuanYi Micro Hei", "Droid Sans", sans-serif;
+  font: 14px "Noto Sans Symbols 2 Stars", Inconsolata, Helvetica Neue, Helvetica, Arial, "Hiragino Sans GB", "微软雅黑", "Microsoft Yahei", "WenQuanYi Micro Hei", "Droid Sans", sans-serif;
   padding: 0 15px;
   color: #555;
   outline: none;
@@ -1348,17 +1348,15 @@ html.img-viewer-open {
 }
 .img-viewer-img {
   display: block;
+  -webkit-box-flex: 0;
+  -moz-box-flex: 0;
+  -o-box-flex: 0;
+  box-flex: 0;
+  -webkit-flex: none;
+  -ms-flex: none;
+  flex: none;
   width: auto;
   height: auto;
-  max-width: 92vw;
-  max-height: 88vh;
-  pointer-events: none;
-  -webkit-transform-origin: center center;
-  -moz-transform-origin: center center;
-  -o-transform-origin: center center;
-  -ms-transform-origin: center center;
-  transform-origin: center center;
-  will-change: transform;
   -webkit-box-shadow: 0 14px 44px rgba(0,0,0,0.6);
   box-shadow: 0 14px 44px rgba(0,0,0,0.6);
   -webkit-transition: opacity 0.15s ease;
@@ -1368,6 +1366,8 @@ html.img-viewer-open {
   transition: opacity 0.15s ease;
 }
 .img-viewer-img.loading {
+  max-width: 92vw;
+  max-height: 88vh;
   opacity: 0.25;
   -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=25)";
   filter: alpha(opacity=25);
@@ -3883,7 +3883,7 @@ html.link-preview-ready .article-entry a[href*="dic.nicovideo.jp/id/"] {
 }
 .article-entry pre,
 .article-entry code {
-  font-family: Inconsolata, "Source Code Pro", Consolas, Monaco, Menlo, Consolas, monospace;
+  font-family: "Noto Sans Symbols 2 Stars", Inconsolata, "Source Code Pro", Consolas, Monaco, Menlo, Consolas, monospace;
 }
 .article-entry code {
   background: #474747;
@@ -3949,7 +3949,7 @@ html.link-preview-ready .article-entry a[href*="dic.nicovideo.jp/id/"] {
 }
 .article-entry .gist .gist-file {
   border: none;
-  font-family: Inconsolata, "Source Code Pro", Consolas, Monaco, Menlo, Consolas, monospace;
+  font-family: "Noto Sans Symbols 2 Stars", Inconsolata, "Source Code Pro", Consolas, Monaco, Menlo, Consolas, monospace;
   margin: 0;
 }
 .article-entry .gist .gist-file .gist-data {
@@ -3972,7 +3972,7 @@ html.link-preview-ready .article-entry a[href*="dic.nicovideo.jp/id/"] {
 .article-entry .gist .gist-file .gist-meta {
   background: #272822;
   color: #75715e;
-  font: 0.85em Inconsolata, Helvetica Neue, Helvetica, Arial, "Hiragino Sans GB", "微软雅黑", "Microsoft Yahei", "WenQuanYi Micro Hei", "Droid Sans", sans-serif;
+  font: 0.85em "Noto Sans Symbols 2 Stars", Inconsolata, Helvetica Neue, Helvetica, Arial, "Hiragino Sans GB", "微软雅黑", "Microsoft Yahei", "WenQuanYi Micro Hei", "Droid Sans", sans-serif;
   text-shadow: 0 0;
   padding: 0;
   margin-top: 1em;
